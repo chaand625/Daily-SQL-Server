@@ -8,8 +8,7 @@ FROM (VALUES
     ('Arjun', 29),
     ('Meera', 31),
     ('Vikram', 35),
-    ('Sneha', 26)
-) AS t(Name, Age)
+    ('Sneha', 26)) AS t(Name, Age)
 WHERE 1=1
     AND Name LIKE '%c%'
-    AND Age > 28;
+    -- AND Age > 28;
