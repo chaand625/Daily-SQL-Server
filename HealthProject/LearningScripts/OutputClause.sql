@@ -27,3 +27,12 @@ WHERE Id IN (SELECT Id FROM @InsertedPatients);
 
 -- Keep the example from changing the Patient table permanently.
 -- ROLLBACK TRANSACTION;
+
+DECLARE @SavedRows TABLE (Id INT, Name NVARCHAR(100));
+
+INSERT INTO dbo.Patient (Name, Age)
+OUTPUT INSERTED.Id, INSERTED.Name
+    INTO @SavedRows (Id, Name)       -- save a copy here
+OUTPUT INSERTED.Id, INSERTED.Name   -- show the caller
+-- OUTPUT INSERTED.Id AS Id, INSERTED.Name AS Name   -- show the caller
+VALUES (N'Sample Patient', 30);
